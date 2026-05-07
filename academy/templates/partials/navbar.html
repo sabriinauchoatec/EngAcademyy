@@ -1,0 +1,56 @@
+<!-- templates/partials/navbar.html -->
+<nav class="fixed top-0 left-0 w-full z-[100]"
+    style="background: #0a0412; border-bottom: 3px solid rgba(139,92,246,0.15);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
+
+        <!-- Logo -->
+        <div class="flex items-center">
+            <a href="{% url 'index' %}" class="text-2xl font-bold gradient-text"
+                style="letter-spacing: -0.5px;">EngAcademy</a>
+        </div>
+
+        <!-- Menu Desktop -->
+        <div class="hidden md:flex items-center gap-6">
+            <a href="{% url 'index' %}" class="nav-link text-sm text-gray-300 hover:text-white transition">Início</a>
+            <a href="{% url 'courses' %}" class="nav-link text-sm text-gray-300 hover:text-white transition">Cursos</a>
+            <a href="{% url 'all_courses' %}" class="nav-link text-sm text-gray-300 hover:text-white transition">Todas
+                as Aulas</a>
+            <a href="{% url 'ranking' %}" class="nav-link text-sm text-gray-300 hover:text-white transition">Ranking</a>
+            <a href="{% url 'professors' %}"
+                class="nav-link text-sm text-gray-300 hover:text-white transition">Professores</a>
+            <a href="{% url 'lessons' %}" class="nav-link text-sm text-gray-300 hover:text-white transition">Aulas</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="user-btn" onclick="toggleUserMenu()"
+                class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm"
+                style="border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;">
+                <i data-lucide="user" style="width:14px;height:14px;"></i>
+                <span id="user-btn-text">Conectar</span>
+            </button>
+
+            <button onclick="showProfile('professor')"
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-white"
+                style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
+                <i data-lucide="graduation-cap" style="width:14px;height:14px;"></i>
+                <span class="hidden sm:inline">Professor</span>
+            </button>
+
+            <button class="md:hidden p-2" onclick="toggleMobile()" id="mobile-toggle">
+                <i data-lucide="menu" style="width:20px;height:20px;color:#c4b5fd;"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+        <div class="flex flex-col gap-2 pt-2" style="border-top:1px solid rgba(139,92,246,0.1);">
+            <a href="{% url 'index' %}" class="text-sm text-gray-300 py-2">Início</a>
+            <a href="{% url 'courses' %}" class="text-sm text-gray-300 py-2">Cursos</a>
+            <a href="{% url 'all_courses' %}" class="text-sm text-gray-300 py-2">Todas as Aulas</a>
+            <a href="{% url 'ranking' %}" class="text-sm text-gray-300 py-2">Ranking</a>
+            <a href="{% url 'professors' %}" class="text-sm text-gray-300 py-2">Professores</a>
+            <a href="{% url 'lessons' %}" class="text-sm text-gray-300 py-2">Aulas em Destaque</a>
+        </div>
+    </div>
+</nav>

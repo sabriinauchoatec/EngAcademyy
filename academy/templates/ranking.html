@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}EngAcademy - Ranking{% endblock %}
+
+{% block content %}
+
+<section class="relative py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-4"
+                style="background:rgba(139,92,246,0.15);color:#c4b5fd;">Competição</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Ranking dos <span
+                    class="gradient-text">Engenheiros</span></h2>
+            <p class="text-gray-400 max-w-md mx-auto">Suba no ranking completando aulas, quizzes e desafios</p>
+        </div>
+
+        <!-- Rank Tiers -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10" id="rank-tiers"></div>
+
+        <!-- Leaderboard -->
+        <div class="glass-card rounded-2xl overflow-hidden max-w-3xl mx-auto">
+            <div class="p-4 flex items-center justify-between border-b border-purple-900/20">
+                <div class="flex gap-2" id="rank-tabs">
+                    <button onclick="switchRankTab('weekly')" id="tab-weekly"
+                        class="tab-active px-5 py-2 rounded-lg text-sm">Semanal</button>
+                    <button onclick="switchRankTab('monthly')" id="tab-monthly"
+                        class="px-5 py-2 rounded-lg text-sm text-gray-400">Mensal</button>
+                    <button onclick="switchRankTab('alltime')" id="tab-alltime"
+                        class="px-5 py-2 rounded-lg text-sm text-gray-400">Geral</button>
+                </div>
+                <span class="text-xs text-gray-500">12.483 competidores</span>
+            </div>
+            <div id="leaderboard" class="p-3"></div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const leaderboardData = {
+        weekly: [
+            { name: 'Ana Rodrigues', xp: 2840, area: 'Software', avatar: '👩‍💻', streak: 21 },
+            { name: 'Carlos Silva', xp: 2615, area: 'Mecânica', avatar: '👨‍🔧', streak: 14 },
+            { name: 'Maria Santos', xp: 2490, area: 'Civil', avatar: '👩‍🔬', streak: 18 },
+        ],
+        monthly: [
+            { name: 'Carlos Silva', xp: 9820, area: 'Mecânica', avatar: '👨‍🔧', streak: 28 },
+            { name: 'Ana Rodrigues', xp: 9450, area: 'Software', avatar: '👩‍💻', streak: 21 },
+            { name: 'Pedro Costa', xp: 8900, area: 'Computação', avatar: '🖥️', streak: 25 },
+        ],
+        alltime: [
+            { name: 'Pedro Costa', xp: 48500, area: 'Computação', avatar: '🖥️', streak: 120 },
+            { name: 'Ana Rodrigues', xp: 42300, area: 'Software', avatar: '👩‍💻', streak: 95 },
+            { name: 'Carlos Silva', xp: 39800, area: 'Mecânica', avatar: '👨‍🔧', streak: 88 },
+        ]
+    };
+
+    function renderRankTiers() {
+        const tiers = [
+            { name: 'Bronze', emoji: '🥉', color: '#cd7f32' },
+            { name: 'Prata', emoji: '🥈', color: '#c0c0c0' },
+            { name: 'Ouro', emoji: '🥇', color: '#ffd700' },
+            { name: 'Platina', emoji: '💎', color: '#a78bfa' }
+        ];
+        document.getElementById('rank-tiers').innerHTML = tiers.map(t => `
+    <div class="glass-card rounded-xl px-5 py-3 flex items-center gap-3">
+      <span class="text-2xl">${t.emoji}</span>
+      <div><p class="font-semibold" style="color:${t.color}">${t.name}</p></div>
+    </div>
+  `).join('');
+    }
+
+    function renderLeaderboard(tab) {
+        const container = document.getElementById('leaderboard');
+        const data = leaderboardData[tab] || leaderboardData.weekly;
+
+        container.innerHTML = data.map((p, i) => `
+    <div class="flex items-center gap-4 p-4 rounded-xl lesson-row ${i === 0 ? 'anim-shimmer' : ''}">
+      <span class="text-xl w-8 font-bold">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>
+      <div class="w-11 h-11 rounded-full flex items-center justify-center text-2xl bg-purple-900/30">${p.avatar}</div>
+      <div class="flex-1">
+        <p class="font-semibold">${p.name}</p>
+        <p class="text-xs text-gray-400">${p.area} • 🔥${p.streak} dias</p>
+      </div>
+      <div class="text-right">
+        <p class="text-xl font-bold text-purple-300">${p.xp.toLocaleString()}</p>
+        <p class="text-xs text-gray-500">XP</p>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function switchRankTab(tab) {
+        document.querySelectorAll('#rank-tabs button').forEach(btn => {
+            if (btn.id === `tab-${tab}`) {
+                btn.classList.add('tab-active');
+                btn.classList.remove('text-gray-400');
+            } else {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-400');
+            }
+        });
+        renderLeaderboard(tab);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderRankTiers();
+        renderLeaderboard('weekly');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}EngAcademy - Início{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section id="home" class="relative hero-grid min-h-[500px] pt-20" style="background-image: linear-gradient(rgba(10,4,18,0.85), rgba(10,4,18,0.9)), 
+         url('https://wordpress-cms-ead-prod-assets.quero.space/uploads/2017/09/engenharia-quimica-ead.jpg');
+         background-size: cover; background-position: center;">
+
+  <div
+    class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 flex flex-col lg:flex-row items-center gap-12 relative z-10">
+    <div class="flex-1 text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-6 anim-slide-up"
+        style="background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.2);">
+        <i data-lucide="zap" style="width:12px;height:12px;"></i> Plataforma #1 em Engenharia
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6 anim-slide-up delay-1">
+        Domine a <span class="gradient-text">Engenharia</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0 anim-slide-up delay-2">
+        A plataforma definitiva para estudantes e professores. Aprenda, ensine e evolua em todas as áreas da engenharia.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start anim-slide-up delay-3">
+        <button onclick="showToast('🚀 Bem-vindo à EngAcademy!')"
+          class="px-8 py-4 rounded-xl text-white font-semibold text-lg anim-glow btn-primary">
+          Comece Agora
+          <i data-lucide="arrow-right"
+            style="width:20px;height:20px;display:inline;vertical-align:middle;margin-left:8px;"></i>
+        </button>
+
+        <a href="{% url 'courses' %}"
+          class="px-8 py-4 rounded-xl font-semibold text-lg border border-purple-400/30 hover:border-purple-400 transition text-white">
+          Explorar Cursos
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex gap-8 mt-12 justify-center lg:justify-start anim-slide-up delay-4">
+        <div class="text-center"><span class="text-3xl font-bold text-white stat-number">12K+</span><br><span
+            class="text-xs text-gray-500">Alunos</span></div>
+        <div class="text-center"><span class="text-3xl font-bold text-white stat-number">350+</span><br><span
+            class="text-xs text-gray-500">Aulas</span></div>
+        <div class="text-center"><span class="text-3xl font-bold text-white stat-number">45+</span><br><span
+            class="text-xs text-gray-500">Professores</span></div>
+      </div>
+    </div>
+
+    <!-- Hero Visual -->
+    <div class="flex-1 flex justify-center relative">
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+        <div class="absolute inset-0 rounded-full anim-rotate" style="border:2px dashed rgba(139,92,246,0.2);"></div>
+        <div class="absolute inset-4 rounded-full" style="border:1px solid rgba(139,92,246,0.1);"></div>
+
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl flex items-center justify-center anim-float"
+            style="background:linear-gradient(135deg,#7c3aed,#4c1d95);box-shadow:0 0 60px rgba(124,58,237,0.4);">
+            <i data-lucide="atom" style="width:56px;height:56px;color:white;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSSOS DIFERENCIAIS -->
+<section class="relative py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-16 anim-slide-up">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-4"
+        style="background:rgba(139,92,246,0.15);color:#c4b5fd;border:1px solid rgba(139,92,246,0.2);">Por que nos
+        escolher?</span>
+      <h2 class="text-3xl sm:text-5xl font-bold text-white mb-4">Nossos <span class="gradient-text">Diferenciais</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="glass-card rounded-2xl p-8 anim-slide-up delay-1">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
+          style="background:linear-gradient(135deg, rgba(124,58,237,0.2), rgba(139,92,246,0.05)); border:1px solid rgba(139,92,246,0.3);">
+          <i data-lucide="gamepad-2" class="text-purple-400" style="width:28px; height:28px;"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Aprendizado Gamificado</h3>
+        <p class="text-sm text-gray-400">Ganhe XP, suba no ranking e conquiste badges enquanto aprende.</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 anim-slide-up delay-2">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
+          style="background:linear-gradient(135deg, rgba(124,58,237,0.2), rgba(139,92,246,0.05)); border:1px solid rgba(139,92,246,0.3);">
+          <i data-lucide="cpu" class="text-purple-400" style="width:28px; height:28px;"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Ferramentas Reais</h3>
+        <p class="text-sm text-gray-400">Simulados, calculadoras e projetos práticos integrados.</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 anim-slide-up delay-3">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
+          style="background:linear-gradient(135deg, rgba(124,58,237,0.2), rgba(139,92,246,0.05)); border:1px solid rgba(139,92,246,0.3);">
+          <i data-lucide="users-2" class="text-purple-400" style="width:28px; height:28px;"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Mentoria ao Vivo</h3>
+        <p class="text-sm text-gray-400">Conecte-se com professores e outros estudantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seções de links rápidos para as outras páginas -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center">
+  <a href="{% url 'courses' %}"
+    class="inline-block px-8 py-4 bg-purple-600 hover:bg-purple-700 rounded-2xl text-white font-semibold mx-2 mb-4">Ver
+    Todos os Cursos</a>
+  <a href="{% url 'ranking' %}"
+    class="inline-block px-8 py-4 bg-purple-600 hover:bg-purple-700 rounded-2xl text-white font-semibold mx-2 mb-4">Ver
+    Ranking</a>
+  <a href="{% url 'professors' %}"
+    class="inline-block px-8 py-4 bg-purple-600 hover:bg-purple-700 rounded-2xl text-white font-semibold mx-2">Conhecer
+    Professores</a>
+</div>
+
+{% endblock %}
